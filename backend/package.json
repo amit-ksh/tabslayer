@@ -1,0 +1,23 @@
+{
+  "name": "tabslayer-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/local.ts",
+    "compile": "tsc --noEmit",
+    "deploy": "tsx scripts/deploy.ts"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.6.0",
+    "@types/aws-lambda": "^8.10.165",
+    "@types/node": "^26.6.12",
+    "adm-zip": "^0.6.1",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "openai": "^7.74.0"
+  }
+}

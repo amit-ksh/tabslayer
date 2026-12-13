@@ -1,0 +1,11 @@
+{
+  "name": "tabslayer-demo",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "playwright": "^1.66.0",
+    "tsx": "^4.23.16"
+  }
+}
