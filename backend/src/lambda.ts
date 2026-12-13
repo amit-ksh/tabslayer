@@ -10,10 +10,14 @@ declare const awslambda: {
 };
 
 export const handler = awslambda.streamifyResponse(async (event, responseStream) => {
-  const reply = (statusCode: number, text: string) => {
-    const s = awslambda.HttpResponseStream.from(responseStream, { statusCode, headers: { 'content-type': 'text/plain; charset=utf-8' } });
-    s.end(text);
-  };
+  // Wait for the stream to flush: returning first makes the Function URL answer 502.
+  const reply = (statusCode: number, text: string) =>
+    new Promise<void>((resolve) => {
+      const s = awslambda.HttpResponseStream.from(responseStream, { statusCode, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+      s.on('finish', () => resolve());
+      s.write(text);
+      s.end();
+    });
   if (event.requestContext.http.method !== 'POST') return reply(405, 'POST only');
   const body = event.isBase64Encoded ? Buffer.from(event.body ?? '', 'base64').toString('utf8') : (event.body ?? '');
   try {
